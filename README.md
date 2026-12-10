@@ -8,7 +8,7 @@ dfx identity get-principal
 
 2. Save it somewhere.
 
-e.g. My principal id is: gbdev-tyqsv-hnvqv-7mgz4-4kcfl-wbv6x-6khez-y56gq-uohqs-quomc-uqe
+e.g. My principal id is: bth3p-qlqbz-35fvl-mnbcq-s3ge2-226um-c3cte-so62b-g5i4z-t2wae-rqe
 
 
 3. Format and store it in a command line variable:

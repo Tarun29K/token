@@ -7,6 +7,7 @@ function Balance() {
   const [inputValue, setInputValue] = useState("");
   const [balanceNet, setBalanceNet] = useState("");
   const [cryptoSymbol, setCryptoSymbol] = useState("");
+  const [isHidden, setHidden] = useState(true);
 
   async function handleClick() {
     console.log(inputValue);
@@ -14,6 +15,7 @@ function Balance() {
     const balance = await token.getBalance(principal);
     setBalanceNet(balance.toLocaleString());
     setCryptoSymbol(await token.getSymbol());
+    setHidden(false);
   }
 
 
@@ -37,7 +39,7 @@ function Balance() {
           Check Balance
         </button>
       </p>
-      <p>This account has a balance of {balanceNet} {cryptoSymbol}.</p>
+      <p hidden={isHidden}>This account has a balance of {balanceNet} {cryptoSymbol}.</p>
     </div>
   );
 }

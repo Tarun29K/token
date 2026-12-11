@@ -1,9 +1,26 @@
-import React from "react";
+import React, { use, useState } from "react";
+import { Principal } from "@dfinity/principal";
+import { token } from "../../../declarations/token";
 
 function Transfer() {
+
+  const [recipientID, setRecipientID] = useState("");
+  const [transferAmount, setTransferAmount] = useState("");
+  const [isDisabled, setDisable] = useState(false);
+  const [transactionFeedback, setTransactionFeedback] = useState("");
+  const [isHidden, setHidden] = useState(true);
   
   async function handleClick() {
+    setDisable(true);
+    setHidden(true);
     
+    const recipient = Principal.fromText(recipientID);
+    const amount = Number(transferAmount);
+    const result = await token.transfer(recipient, amount);
+
+    setHidden(false);
+    setTransactionFeedback(result);
+    setDisable(false);
   }
 
   return (
@@ -16,6 +33,8 @@ function Transfer() {
               <input
                 type="text"
                 id="transfer-to-id"
+                value={recipientID}
+                onChange={(e) => setRecipientID(e.target.value)}
               />
             </li>
           </ul>
@@ -27,15 +46,22 @@ function Transfer() {
               <input
                 type="number"
                 id="amount"
+                value={transferAmount}
+                onChange={(e) => setTransferAmount(e.target.value)}
               />
             </li>
           </ul>
         </fieldset>
         <p className="trade-buttons">
-          <button id="btn-transfer" onClick={handleClick} >
+          <button 
+          id="btn-transfer" 
+          onClick={handleClick} 
+          disabled={isDisabled}
+          >
             Transfer
           </button>
         </p>
+        <p hidden={isHidden}>{transactionFeedback}</p>
       </div>
     </div>
   );

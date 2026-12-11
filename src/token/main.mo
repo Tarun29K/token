@@ -29,11 +29,31 @@ actor Token {
         let currUser = msg.caller;
         if(balances.get(currUser) == null) {
             let amount = 10000;
-            balances.put(msg.caller, amount);
+            let result = await transfer(currUser, amount);
             return "Success! Tokens claimed!";
         } else {
             return "Uh-Uh, no more free stuff!";
         }
+    };
+
+    public shared(msg) func transfer(recipient: Principal, amount: Nat) : async Text {
+        //let id = await payOut();
+        let currUser = msg.caller;
+        let currUserBalance = await getBalance(currUser);
+
+        if(currUserBalance > amount) {
+            let netBalanceSender : Nat = currUserBalance - amount;
+            balances.put(currUser, netBalanceSender);
+
+            let recipientBalance = await getBalance(recipient);
+            let netBalanceRecipient : Nat = recipientBalance + amount;
+            balances.put(recipient, netBalanceRecipient);
+
+            return "Success!";
+
+        } else {
+            return "Nuh-uh, not nuff coins!";
+        }
         
-    } 
+    };
 }

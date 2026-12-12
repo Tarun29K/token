@@ -1,3 +1,22 @@
+## TRON tokens - Custom Crytocurrency
+
+A custom cryptocurrency token built using blockchain technology. The project explores token creation, smart contracts, and deployment on the Internet Computer Protocol (ICP).
+
+# Features
+
+- Custom token creation
+- Smart contract implementation
+- Token management and transactions
+- Deployment on ICP
+
+# Tech Stack
+
+- Frontend: HTML, CSS, JavaScript
+- Backend: Motoko
+- Blockchain: Internet Computer Protocol (ICP)
+- Development Tools: DFINITY SDK (dfx)
+- Authentication: Internet Identity
+
 # Check your Balance
 
 1. Find out your principal id:

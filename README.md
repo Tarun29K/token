@@ -27,7 +27,7 @@ dfx identity get-principal
 
 2. Save it somewhere.
 
-e.g. My principal id is: bth3p-qlqbz-35fvl-mnbcq-s3ge2-226um-c3cte-so62b-g5i4z-t2wae-rqe
+e.g. My principal id is: xxxxx-xxxxx
 
 
 3. Format and store it in a command line variable:
@@ -101,4 +101,4 @@ dfx canister --network ic call token transfer "($LIVE_CANISTER_KEY, 50_000_000)"
 dfx canister --network ic id token_assets
 ```
 7. Copy the id from step 6 and add .raw.ic0.app to the end to form a URL.
-e.g. zdv65-7qaaa-aaaai-qibdq-cai.raw.ic0.app
+e.g. xxxx-xxxx-cai.raw.ic0.app

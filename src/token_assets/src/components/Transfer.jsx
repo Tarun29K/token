@@ -1,6 +1,7 @@
 import React, { use, useState } from "react";
 import { Principal } from "@dfinity/principal";
-import { token } from "../../../declarations/token";
+import { canisterId, createActor } from "../../../declarations/token";
+import { AuthClient } from "@dfinity/auth-client";
 
 function Transfer() {
 
@@ -16,7 +17,17 @@ function Transfer() {
     
     const recipient = Principal.fromText(recipientID);
     const amount = Number(transferAmount);
-    const result = await token.transfer(recipient, amount);
+
+    const authClient = await AuthClient.create();
+    const identity = await authClient.getIdentity();
+
+    const authenticatedCanister = createActor(canisterId, {
+      agentOptions: {
+        identity,
+      },
+    });
+
+    const result = await authenticatedCanister.transfer(recipient, amount);
 
     setHidden(false);
     setTransactionFeedback(result);

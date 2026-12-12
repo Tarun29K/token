@@ -1,15 +1,15 @@
-## TRON tokens - Custom Crytocurrency
+# TRON tokens - Custom Crytocurrency
 
 A custom cryptocurrency token built using blockchain technology. The project explores token creation, smart contracts, and deployment on the Internet Computer Protocol (ICP).
 
-# Features
+## Features
 
 - Custom token creation
 - Smart contract implementation
 - Token management and transactions
 - Deployment on ICP
 
-# Tech Stack
+## Tech Stack
 
 - Frontend: HTML, CSS, JavaScript
 - Backend: Motoko
@@ -17,7 +17,7 @@ A custom cryptocurrency token built using blockchain technology. The project exp
 - Development Tools: DFINITY SDK (dfx)
 - Authentication: Internet Identity
 
-# Check your Balance
+## Check your Balance
 
 1. Find out your principal id:
 
@@ -45,7 +45,7 @@ echo $OWNER_PUBLIC_KEY
 dfx canister call token balanceOf "( $OWNER_PUBLIC_KEY )"
 ```
 
-# Charge the Canister
+## Charge the Canister
 
 
 1. Check canister ID:
@@ -68,7 +68,7 @@ echo $CANISTER_PUBLIC_KEY
 dfx canister call token transfer "($CANISTER_PUBLIC_KEY, 500_000_000)"
 ```
 
-# Deploy the Project to the Live IC Network
+## Deploy the Project to the Live IC Network
 
 1. Create and deploy canisters:
 
